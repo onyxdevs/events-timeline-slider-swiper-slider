@@ -1,0 +1,47 @@
+
+/*
+
+Project Name: Events timeline slider with Swiper Slider
+Project URI: http://www.onyxdev.net/snippets-item/events-timeline-slider-swiper-slider/
+Author: Onyx Web Development Nuggets
+Author URI: https://www.onyxdev.net
+Version: 1.0
+
+*/
+
+
+!function ($) {
+
+	"use strict";
+
+	/**
+	* Swiper slider - Timeline
+	*/
+	var container = $('.timeline');
+
+	var timelineContents = new Swiper('.timeline-contents', {
+		navigation: {
+			nextEl: '.timeline-button-next',
+			prevEl: '.timeline-button-prev',
+		},
+		grabCursor: true,
+	    spaceBetween: 10,
+	    autoHeight: true,
+		autoplay: {
+			delay: (container.data('autoplay'))?parseInt(container.data('autoplay'), 10):7000,
+		},
+		speed: (container.data('speed'))?parseInt(container.data('speed'), 10):700,
+	});
+	var timelineDates = new Swiper('.timeline-dates', {
+	    spaceBetween: 70,
+	    centeredSlides: true,
+	    slidesPerView: 'auto',
+	    touchRatio: 0.2,
+	    slideToClickedSlide: true
+	});
+	timelineContents.controller.control = timelineDates;
+	timelineDates.controller.control = timelineContents;
+
+}(jQuery);
+
+
