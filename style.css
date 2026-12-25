@@ -177,6 +177,7 @@ p {
     width: auto;
     height: auto;
     margin-top: 0;
+    box-sizing: border-box;
     z-index: 2;
     cursor: pointer;
     background-color: #e39034;
