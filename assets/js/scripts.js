@@ -44,6 +44,11 @@ Version: 1.0
 		timelineContents.controller.control = timelineDates;
 		timelineDates.controller.control = timelineContents;
 
+		// A click on a year stops the autoplay too
+		timelineDates.on('touchStart', function() {
+			timelineContents.autoplay.stop();
+		});
+
 		// The web font changes the height of the text, so measure it again when the font is here
 		document.fonts.ready.then(function() {
 			timelineContents.updateAutoHeight();
