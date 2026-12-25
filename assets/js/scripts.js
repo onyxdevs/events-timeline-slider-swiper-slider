@@ -10,7 +10,7 @@ Version: 1.0
 */
 
 
-!function ($) {
+!function () {
 
 	"use strict";
 
@@ -18,24 +18,23 @@ Version: 1.0
 	* Swiper slider - Timeline
 	* Every .timeline of the page gets its own two sliders
 	*/
-	$('.timeline').each(function() {
+	document.querySelectorAll('.timeline').forEach(function(container) {
 
-		var container = $(this);
-
-		var timelineContents = new Swiper(container.find('.timeline-contents')[0], {
+		var timelineContents = new Swiper(container.querySelector('.timeline-contents'), {
 			navigation: {
-				nextEl: container.find('.timeline-button-next')[0],
-				prevEl: container.find('.timeline-button-prev')[0],
+				nextEl: container.querySelector('.timeline-button-next'),
+				prevEl: container.querySelector('.timeline-button-prev'),
 			},
 			grabCursor: true,
 			spaceBetween: 10,
 			autoHeight: true,
 			autoplay: {
-				delay: (container.data('autoplay'))?parseInt(container.data('autoplay'), 10):7000,
+				delay: parseInt(container.dataset.autoplay, 10) || 7000,
+				disableOnInteraction: true, // The visitor takes over with an arrow or a swipe
 			},
-			speed: (container.data('speed'))?parseInt(container.data('speed'), 10):700,
+			speed: parseInt(container.dataset.speed, 10) || 700,
 		});
-		var timelineDates = new Swiper(container.find('.timeline-dates')[0], {
+		var timelineDates = new Swiper(container.querySelector('.timeline-dates'), {
 			spaceBetween: 70,
 			centeredSlides: true,
 			slidesPerView: 'auto',
@@ -45,11 +44,10 @@ Version: 1.0
 		timelineContents.controller.control = timelineDates;
 		timelineDates.controller.control = timelineContents;
 
-		// Measure the text again: when a click on a year changes the slide, and when the web font is here
-		var fitHeight = function() { timelineContents.updateAutoHeight(); };
-
-		timelineContents.on('slideChange', fitHeight);
-		document.fonts.ready.then(fitHeight);
+		// The web font changes the height of the text, so measure it again when the font is here
+		document.fonts.ready.then(function() {
+			timelineContents.updateAutoHeight();
+		});
 	});
 
-}(jQuery);
+}();
