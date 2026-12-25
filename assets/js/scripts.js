@@ -42,6 +42,12 @@ Version: 1.0
 	timelineContents.controller.control = timelineDates;
 	timelineDates.controller.control = timelineContents;
 
+	// Measure the text again: when a click on a year changes the slide, and when the web font is here
+	var fitHeight = function() { timelineContents.updateAutoHeight(); };
+
+	timelineContents.on('slideChange', fitHeight);
+	document.fonts.ready.then(fitHeight);
+
 }(jQuery);
 
 
