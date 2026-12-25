@@ -101,13 +101,15 @@ p {
 
 *************************************************************/
 .timeline {
+	position: relative; /* The arrows stand beside the dates of their own timeline */
+	margin-top: 3rem;
 	padding: 0 2rem;
 	max-width: 100%;
 }
 .timeline-dates {
     padding: .5rem 0;
     box-sizing: border-box;
-    margin: 3rem 0 3.5rem;
+    margin: 0 0 3.5rem;
 }
 .timeline-dates .swiper-slide {
 	color: #fff;
@@ -164,9 +166,9 @@ p {
 /* Arrows */
 .timeline-buttons-container {
     position: absolute;
-    top: 158px;
-    right: 1.5rem;
-    left: 1.5rem;
+    top: 2rem;
+    right: 0;
+    left: 0;
 }
 .timeline-button-next,
 .timeline-button-prev {
